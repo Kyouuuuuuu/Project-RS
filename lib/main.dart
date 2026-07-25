@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/routes.dart';
+import 'admin-screens/routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +14,9 @@ class MyApp extends StatelessWidget {
       title: 'RS-Update ARSSI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFC0A0FF)),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF4A2868), // Menggunakan warna Ungu ARSSI sebagai warna utama
+        ),
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF8F9FA),
       ),

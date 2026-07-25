@@ -15,9 +15,14 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isObscure = true;
   bool _isLoading = false;
 
- 
-  final String _dummyUsername = 'udingaming123@gmail.com';
-  final String _dummyPassword = 'password123';
+  // --- KREDENSIAL DUMMY ---
+  // 1. Akun Admin
+  final String _adminUsername = 'admin@gmail.com';
+  final String _adminPassword = 'password123';
+
+  // 2. Akun User Biasa
+  final String _userUsername = 'udingaming123@gmail.com';
+  final String _userPassword = 'password123';
 
   void _handleLogin() async {
     if (_formKey.currentState!.validate()) {
@@ -35,28 +40,47 @@ class _LoginScreenState extends State<LoginScreen> {
       final String inputUser = _usernameController.text.trim();
       final String inputPass = _passwordController.text;
 
-      // Validasi terhadap Data Dummy
-      if (inputUser == _dummyUsername && inputPass == _dummyPassword) {
+      // --- LOGIKA PENGECEKAN ROLE LOGIN ---
+      if (inputUser == _adminUsername && inputPass == _adminPassword) {
         if (!mounted) return;
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Login Berhasil! Selamat datang.'),
+            content: Text('Login Berhasil! Selamat datang Admin.'),
             backgroundColor: Colors.green,
             duration: Duration(seconds: 2),
           ),
         );
 
-        // Arahkan ke Dashboard dan hapus stack halaman login
+        // Arahkan ke Dashboard Admin
         Navigator.pushReplacementNamed(context, '/dashboard');
+
+      } else if (inputUser == _userUsername && inputPass == _userPassword) {
+        if (!mounted) return;
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Login Berhasil! Selamat datang User.'),
+            backgroundColor: Colors.green,
+            duration: Duration(seconds: 2),
+          ),
+        );
+
+        // Arahkan ke Tampilan User Biasa (Beranda User)
+        Navigator.pushReplacementNamed(context, '/user-home');
+
       } else {
         if (!mounted) return;
 
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Username atau Password salah! (Gunakan: admin@arssi.or.id / password123)'),
+            content: Text(
+              'Username/Password salah!\n'
+              '• Admin: admin@gmail.com / password123\n'
+              '• User: udingaming123@gmail.com / password123',
+            ),
             backgroundColor: Colors.redAccent,
-            duration: Duration(seconds: 3),
+            duration: Duration(seconds: 4),
           ),
         );
       }
@@ -119,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       child: Center(
         child: Image.network(
-          'https://via.placeholder.com/100x100.png?text=ARSSI', // Ganti dengan Image.asset jika pakai file lokal
+          'https://via.placeholder.com/100x100.png?text=ARSSI',
           fit: BoxFit.contain,
           errorBuilder: (context, error, stackTrace) => const Icon(
             Icons.local_hospital_rounded,
@@ -294,7 +318,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _handleLogin,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF4A2868), // Ungu ARSSI
+                  backgroundColor: const Color(0xFF4A2868),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
